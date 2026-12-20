@@ -1,9 +1,44 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource/climate-crisis';
+
+@plugin "flowbite/plugin";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../node_modules/flowbite/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --font-display: 'Climate Crisis', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #142b45;
+    --color-slate-blue: #526a83;
+    --color-ice: #eaf1f7;
+    --color-canvas: #f8fafc;
+    --color-line: #dce3ea;
+    --color-ink: #273444;
+    --color-muted: #718096;
+    --color-success: #38856a;
+    --color-warning: #b7791f;
+    --color-danger: #c53030;
+    --color-info: #2b6cb0;
+}
+
+@layer base {
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+    [x-cloak] { display: none !important; }
 }
